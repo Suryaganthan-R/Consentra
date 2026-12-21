@@ -1,0 +1,69 @@
+{
+  "version": "v1",
+  "status": "awaiting-legal-review",
+  "needsLegalReview": true,
+  "updated": "2026-12-21",
+  "privacy": {
+    "title": "Privacy policy",
+    "sections": [
+      {
+        "heading": "Who we are",
+        "body": "Consentra is run by {name}, {address}. Write to {email} about anything in this policy."
+      },
+      {
+        "heading": "What we collect",
+        "body": "From Google when you sign in: your name, email address and profile picture. From you: your organization's profile, invitations, assessment answers, tasks and comments. Automatically: the IP address and browser details of sign-ins and of actions recorded in the audit trail."
+      },
+      {
+        "heading": "Why we use it",
+        "body": "To sign you in, run the service, send invitations and task reminders, keep the service secure and keep an audit trail of important actions. We do not sell personal data or use it for advertising."
+      },
+      {
+        "heading": "Cookies and storage",
+        "body": "We set the cookies needed to sign you in and keep you signed in, and store your theme choice in your browser. We run no analytics or advertising trackers."
+      },
+      {
+        "heading": "Service providers",
+        "body": "We use providers to host the application and database, sign you in (Google), send email (Resend), run scheduled jobs (Inngest), limit abuse (Upstash) and report errors (Sentry). Some of them may process data outside India."
+      },
+      {
+        "heading": "How long we keep it",
+        "body": "We keep account and organization data while the account is in use. Audit records are kept even after an organization is deleted. Ask us to erase your data and we will, except where the law requires us to keep it."
+      },
+      {
+        "heading": "Your choices and rights",
+        "body": "You can turn task reminders off in the app. You can ask us for access to your personal data, to correct or erase it, to nominate another person, or to raise a grievance, by writing to {email}. You may complain to the Data Protection Board of India after using our grievance process."
+      }
+    ]
+  },
+  "terms": {
+    "title": "Terms of service",
+    "sections": [
+      {
+        "heading": "The agreement",
+        "body": "These terms apply between you and {name}, {address}, when you use Consentra."
+      },
+      {
+        "heading": "What the service is",
+        "body": "Consentra provides tools to help organizations work towards compliance with Indian data protection law. It does not provide legal advice and does not certify that anyone is compliant. You remain responsible for your own compliance."
+      },
+      {
+        "heading": "Your account",
+        "body": "Keep your sign-in secure. Organization owners decide who has access and are responsible for what members do."
+      },
+      {
+        "heading": "Your content",
+        "body": "What you put into the service stays yours. You allow us to process it to provide the service."
+      },
+      {
+        "heading": "Acceptable use",
+        "body": "Do not break the law with the service, try to reach another organization's data, or disrupt the service."
+      },
+      {
+        "heading": "Ending use",
+        "body": "You may stop using the service at any time. We may suspend an account that breaks these terms."
+      },
+      { "heading": "Contact", "body": "Write to {email}." }
+    ]
+  }
+}

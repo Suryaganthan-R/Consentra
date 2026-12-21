@@ -1,0 +1,43 @@
+{
+  "version": "v1",
+  "status": "awaiting-legal-review",
+  "facts": [
+    {
+      "id": "main-deadline",
+      "value": "13 May 2027",
+      "label": "Main duties under the DPDP Rules apply",
+      "detail": "Rules 3, 5 to 16, 22 and 23 come into force eighteen months after publication on 13 November 2025.",
+      "source": "DPDP Rules, 2025, r. 1(4)",
+      "needsLegalReview": true
+    },
+    {
+      "id": "max-penalty",
+      "value": 250,
+      "prefix": "₹",
+      "suffix": " crore",
+      "label": "Maximum penalty for failing to take reasonable security safeguards",
+      "detail": "The penalty may extend to this amount.",
+      "source": "DPDP Act, 2023, s. 33 and Schedule, item 1",
+      "needsLegalReview": true
+    },
+    {
+      "id": "breach-penalty",
+      "value": 200,
+      "prefix": "₹",
+      "suffix": " crore",
+      "label": "Maximum penalty for failing to give notice of a breach",
+      "detail": "The penalty may extend to this amount.",
+      "source": "DPDP Act, 2023, s. 33 and Schedule, item 2",
+      "needsLegalReview": true
+    },
+    {
+      "id": "breach-report",
+      "value": 72,
+      "suffix": " hours",
+      "label": "To send the Board detailed breach information",
+      "detail": "A first description is due without delay. The Board may allow longer on written request.",
+      "source": "DPDP Rules, 2025, r. 7(2)",
+      "needsLegalReview": true
+    }
+  ]
+}

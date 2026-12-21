@@ -13,4 +13,10 @@ export const E2E_ENV = {
   RESEND_API_KEY: "",
   EMAIL_FROM: "",
   SENTRY_DSN: "",
+  INNGEST_EVENT_KEY: "",
+  INNGEST_SIGNING_KEY: "",
+  // Placeholder details so the policy pages can be checked.
+  LEGAL_ENTITY_NAME: "Test Entity",
+  LEGAL_ADDRESS: "Test Address",
+  CONTACT_EMAIL: "test@example.test",
 };

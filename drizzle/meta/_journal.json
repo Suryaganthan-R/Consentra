@@ -15,6 +15,20 @@
       "when": 1797863657193,
       "tag": "0001_lockdown",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797865690398,
+      "tag": "0002_assess",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797865692478,
+      "tag": "0003_assess_lockdown",
+      "breakpoints": true
     }
   ]
 }

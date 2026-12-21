@@ -12,7 +12,16 @@ export type AuditAction =
   | "invitation.revoked"
   | "invitation.accepted"
   | "member.role_changed"
-  | "member.removed";
+  | "member.removed"
+  | "assessment.started"
+  | "assessment.completed"
+  | "task.created"
+  | "task.updated"
+  | "task.completed"
+  | "task.commented"
+  | "task.deleted"
+  | "reminders.sent"
+  | "preferences.updated";
 
 export async function recordAudit(
   executor: Db | Tx,
@@ -20,7 +29,7 @@ export async function recordAudit(
     organizationId: string | null;
     actorId: string | null;
     action: AuditAction;
-    entityType: "session" | "organization" | "invitation" | "membership";
+    entityType: "session" | "organization" | "invitation" | "membership" | "assessment" | "task";
     entityId?: string;
     metadata?: Record<string, unknown>;
     meta: RequestMeta;

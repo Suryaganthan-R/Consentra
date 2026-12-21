@@ -1,20 +1,5 @@
-import AxeBuilder from "@axe-core/playwright";
-import type { Page } from "@playwright/test";
+import { expectAccessible } from "./accessibility";
 import { createOrg, expect, newPerson, signIn, test } from "./fixtures";
-
-async function expectAccessible(page: Page) {
-  // Let entrance animations finish so contrast is measured on the final colours.
-  await page.waitForFunction(() =>
-    document.getAnimations().every((a) => a.playState !== "running"),
-  );
-  const { violations } = await new AxeBuilder({ page }).analyze();
-  expect(
-    violations.map(
-      (v) =>
-        `${v.id} ${page.url()}: ${v.nodes.map((n) => n.html + " " + n.failureSummary).join(" | ")}`,
-    ),
-  ).toEqual([]);
-}
 
 test("protected pages require sign-in and send security headers", async ({ page }) => {
   const response = await page.goto("/o/anything");
@@ -57,7 +42,7 @@ test("onboard, edit the organization, invite a teammate and sign out", async ({
   await expect(page.getByText("Choose an industry")).toBeVisible();
 
   await createOrg(page, "Flow Labs");
-  await expect(page.getByText("1 of 4 steps done")).toBeVisible();
+  await expect(page.getByText("1 of 5 steps done")).toBeVisible();
   await expectAccessible(page);
 
   // Keyboard shortcut, then the settings form.

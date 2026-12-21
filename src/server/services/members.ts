@@ -3,7 +3,7 @@ import { and, asc, eq } from "drizzle-orm";
 import { canChangeRole, type Role } from "@/lib/roles";
 import { fail, ok, type Result } from "@/lib/result";
 import { db, type Tx } from "@/server/db";
-import { memberships, users } from "@/server/db/schema";
+import { memberships, tasks, users } from "@/server/db/schema";
 import type { RequestMeta } from "@/server/request-context";
 import { assertCan, TenantError, type TenantContext } from "@/server/tenancy";
 import { recordAudit } from "./audit";
@@ -94,7 +94,19 @@ export async function removeMember(
     if (target.role === "owner" && owners === 1) {
       return fail("conflict", "An organization needs at least one owner.");
     }
-    await tx.delete(memberships).where(inOrg(ctx, membershipId));
+    const [removed] = await tx
+      .delete(memberships)
+      .where(inOrg(ctx, membershipId))
+      .returning({ userId: memberships.userId });
+    if (removed) {
+      // Someone who has left cannot stay responsible for work.
+      await tx
+        .update(tasks)
+        .set({ assigneeId: null, lastRemindedOn: null })
+        .where(
+          and(eq(tasks.organizationId, ctx.organizationId), eq(tasks.assigneeId, removed.userId)),
+        );
+    }
     await recordAudit(tx, {
       organizationId: ctx.organizationId,
       actorId: ctx.userId,

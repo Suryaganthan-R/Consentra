@@ -18,12 +18,19 @@ const schema = z
     RESEND_API_KEY: optional,
     EMAIL_FROM: optional,
     SENTRY_DSN: optional,
+    INNGEST_EVENT_KEY: optional,
+    INNGEST_SIGNING_KEY: optional,
+    // Publishes the privacy policy and terms; they need a real legal entity to name.
+    LEGAL_ENTITY_NAME: optional,
+    LEGAL_ADDRESS: optional,
+    CONTACT_EMAIL: optional,
   })
   .superRefine((env, ctx) => {
     const pairs = [
       ["GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET"],
       ["UPSTASH_REDIS_REST_URL", "UPSTASH_REDIS_REST_TOKEN"],
       ["RESEND_API_KEY", "EMAIL_FROM"],
+      ["INNGEST_EVENT_KEY", "INNGEST_SIGNING_KEY"],
     ] as const;
     for (const [a, b] of pairs) {
       if (Boolean(env[a]) !== Boolean(env[b])) {

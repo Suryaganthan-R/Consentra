@@ -6,6 +6,7 @@ import { env } from "@/env";
 export const LIMITS = {
   auth: { max: 20, windowSeconds: 60 },
   mutation: { max: 60, windowSeconds: 60 },
+  answer: { max: 200, windowSeconds: 60 },
   createOrg: { max: 5, windowSeconds: 3600 },
   invite: { max: 20, windowSeconds: 3600 },
 } as const;

@@ -33,6 +33,10 @@ pnpm test:e2e
   `pnpm db:migrate` against the direct connection string, and give the app the transaction pooler
   string.
 - **Vercel:** set every variable in `.env.example`, and the function region to Mumbai (`bom1`).
-  Production refuses to start with Google, Upstash, Resend or Sentry missing.
+  Production refuses to start with Google, Upstash, Resend, Sentry or Inngest missing.
 - **Google OAuth:** add `<APP_URL>/api/auth/callback/google` as a redirect URI.
 - **Sentry:** choose the data region when creating the project; it cannot be changed later.
+- **Inngest:** connect the app and point it at `<APP_URL>/api/inngest`. It sends task reminders
+  at 09:00 IST.
+- **Policies:** set `LEGAL_ENTITY_NAME`, `LEGAL_ADDRESS` and `CONTACT_EMAIL` to publish
+  `/privacy` and `/terms`, after a lawyer has reviewed `content/legal/policies-v1.json`.

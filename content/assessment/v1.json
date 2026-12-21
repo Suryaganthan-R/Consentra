@@ -1,0 +1,1012 @@
+{
+  "version": "v1",
+  "status": "awaiting-legal-review",
+  "updated": "2026-12-21",
+  "sources": {
+    "act": "Digital Personal Data Protection Act, 2023",
+    "rules": "Digital Personal Data Protection Rules, 2025"
+  },
+  "topics": [
+    {
+      "id": "collection",
+      "title": "Data collection",
+      "description": "What you collect and on what basis."
+    },
+    {
+      "id": "notice",
+      "title": "Notice",
+      "description": "What you tell people before asking for consent."
+    },
+    {
+      "id": "consent",
+      "title": "Consent",
+      "description": "How consent is asked, recorded and withdrawn."
+    },
+    {
+      "id": "retention",
+      "title": "Purpose and retention",
+      "description": "How long data is kept and when it is erased."
+    },
+    {
+      "id": "security",
+      "title": "Security safeguards",
+      "description": "How personal data is protected."
+    },
+    {
+      "id": "breach",
+      "title": "Breach readiness",
+      "description": "What happens when something goes wrong."
+    },
+    {
+      "id": "rights",
+      "title": "Rights handling",
+      "description": "Requests from the people whose data you hold."
+    },
+    {
+      "id": "children",
+      "title": "Children's data",
+      "description": "People under 18 and people with a lawful guardian."
+    },
+    {
+      "id": "vendors",
+      "title": "Vendors and processors",
+      "description": "Companies that process data for you."
+    },
+    {
+      "id": "grievance",
+      "title": "Grievance redressal",
+      "description": "Questions and complaints."
+    }
+  ],
+  "questions": [
+    {
+      "id": "collection-record",
+      "topic": "collection",
+      "type": "maturity",
+      "weight": 2,
+      "text": "Do you keep an up-to-date record of the personal data you collect, where it is stored and why?",
+      "help": "The law does not name a register. You need this record to give an itemised description of personal data in your notice.",
+      "sources": [
+        {
+          "instrument": "act",
+          "ref": "s. 5(1)(i)"
+        },
+        {
+          "instrument": "rules",
+          "ref": "r. 3(b)(i)"
+        }
+      ],
+      "needsLegalReview": true,
+      "task": {
+        "title": "Create a record of your personal data",
+        "description": "List each kind of personal data, the purpose, where it is stored and who can access it.",
+        "priority": "medium"
+      }
+    },
+    {
+      "id": "collection-minimum",
+      "topic": "collection",
+      "type": "maturity",
+      "weight": 2,
+      "text": "Do you collect only the personal data that is necessary for each purpose?",
+      "help": "Consent is limited to the personal data necessary for the specified purpose.",
+      "sources": [
+        {
+          "instrument": "act",
+          "ref": "s. 6(1)"
+        }
+      ],
+      "needsLegalReview": true,
+      "task": {
+        "title": "Remove data you do not need",
+        "description": "Review each form and SDK and stop collecting data that no stated purpose needs.",
+        "priority": "medium"
+      }
+    },
+    {
+      "id": "collection-basis",
+      "topic": "collection",
+      "type": "maturity",
+      "weight": 3,
+      "text": "For each use of personal data, have you recorded whether you rely on consent or on a legitimate use listed in section 7?",
+      "help": "Personal data may be processed for a lawful purpose with consent, or for certain legitimate uses such as employment.",
+      "sources": [
+        {
+          "instrument": "act",
+          "ref": "s. 4(1)"
+        },
+        {
+          "instrument": "act",
+          "ref": "s. 7"
+        }
+      ],
+      "needsLegalReview": true,
+      "task": {
+        "title": "Record the legal basis for each use",
+        "description": "For every processing activity, note consent or the specific clause of section 7 you rely on.",
+        "priority": "high"
+      }
+    },
+    {
+      "id": "collection-accuracy",
+      "topic": "collection",
+      "type": "maturity",
+      "weight": 1,
+      "text": "Where data is used to make decisions about people, or shared with another organisation, do you check that it is complete, accurate and consistent?",
+      "help": "This applies when data is likely to affect a decision about the person or to be disclosed to another Data Fiduciary.",
+      "sources": [
+        {
+          "instrument": "act",
+          "ref": "s. 8(3)"
+        }
+      ],
+      "needsLegalReview": true,
+      "task": {
+        "title": "Add accuracy checks",
+        "description": "Add validation and review steps for data used in decisions or shared outside your company.",
+        "priority": "low"
+      },
+      "allowNotApplicable": true
+    },
+    {
+      "id": "notice-itemised",
+      "topic": "notice",
+      "type": "maturity",
+      "weight": 3,
+      "text": "Is every request for consent accompanied or preceded by a notice that itemises the personal data and states each purpose?",
+      "help": "The notice also has to describe the goods, services or uses that the processing enables.",
+      "sources": [
+        {
+          "instrument": "act",
+          "ref": "s. 5(1)(i)"
+        },
+        {
+          "instrument": "rules",
+          "ref": "r. 3(b)"
+        }
+      ],
+      "needsLegalReview": true,
+      "task": {
+        "title": "Write an itemised consent notice",
+        "description": "Itemise the personal data, state each purpose and describe what it enables. Show it at or before every consent request.",
+        "priority": "high"
+      }
+    },
+    {
+      "id": "notice-standalone",
+      "topic": "notice",
+      "type": "maturity",
+      "weight": 2,
+      "text": "Can your notice be understood on its own, in clear and plain language?",
+      "help": "It must not depend on the reader also finding your terms or other documents.",
+      "sources": [
+        {
+          "instrument": "rules",
+          "ref": "r. 3(a)"
+        },
+        {
+          "instrument": "rules",
+          "ref": "r. 3(b)"
+        }
+      ],
+      "needsLegalReview": true,
+      "task": {
+        "title": "Make the notice stand on its own",
+        "description": "Rewrite the notice in plain language so it does not rely on other documents.",
+        "priority": "medium"
+      }
+    },
+    {
+      "id": "notice-rights",
+      "topic": "notice",
+      "type": "maturity",
+      "weight": 3,
+      "text": "Does your notice give a link and explain how to withdraw consent, exercise rights and complain to the Data Protection Board?",
+      "help": "The link should lead to your website or app where these can be done.",
+      "sources": [
+        {
+          "instrument": "act",
+          "ref": "s. 5(1)(ii)"
+        },
+        {
+          "instrument": "act",
+          "ref": "s. 5(1)(iii)"
+        },
+        {
+          "instrument": "rules",
+          "ref": "r. 3(c)"
+        }
+      ],
+      "needsLegalReview": true,
+      "task": {
+        "title": "Add rights, withdrawal and complaint details to the notice",
+        "description": "Include the communication link and the ways to withdraw consent, exercise rights and complain to the Board.",
+        "priority": "high"
+      }
+    },
+    {
+      "id": "notice-language",
+      "topic": "notice",
+      "type": "maturity",
+      "weight": 2,
+      "text": "Can people read your notice and consent request in English or any language in the Eighth Schedule to the Constitution?",
+      "help": "You have to give the option of English or an Eighth Schedule language.",
+      "sources": [
+        {
+          "instrument": "act",
+          "ref": "s. 5(3)"
+        },
+        {
+          "instrument": "act",
+          "ref": "s. 6(3)"
+        }
+      ],
+      "needsLegalReview": true,
+      "task": {
+        "title": "Offer the notice in Indian languages",
+        "description": "Plan reviewed translations of the notice and consent request for Eighth Schedule languages.",
+        "priority": "medium"
+      }
+    },
+    {
+      "id": "notice-existing",
+      "topic": "notice",
+      "type": "maturity",
+      "weight": 2,
+      "text": "For consent collected before the Act applies to you, have you planned how to send those people a notice?",
+      "help": "Such a notice is to be given as soon as reasonably practicable. Choose Not applicable if you hold no earlier consents.",
+      "sources": [
+        {
+          "instrument": "act",
+          "ref": "s. 5(2)"
+        }
+      ],
+      "needsLegalReview": true,
+      "task": {
+        "title": "Plan notices for existing users",
+        "description": "Identify people whose consent predates commencement and plan how to notify them.",
+        "priority": "medium"
+      },
+      "allowNotApplicable": true
+    },
+    {
+      "id": "consent-affirmative",
+      "topic": "consent",
+      "type": "maturity",
+      "weight": 3,
+      "text": "Is consent given by a clear affirmative action, separately for each purpose, with no pre-ticked boxes or conditions?",
+      "help": "Consent has to be free, specific, informed, unconditional and unambiguous.",
+      "sources": [
+        {
+          "instrument": "act",
+          "ref": "s. 6(1)"
+        }
+      ],
+      "needsLegalReview": true,
+      "task": {
+        "title": "Redesign consent collection",
+        "description": "Remove pre-ticked and bundled consent. Ask for each purpose with a clear affirmative action.",
+        "priority": "high"
+      }
+    },
+    {
+      "id": "consent-withdraw",
+      "topic": "consent",
+      "type": "maturity",
+      "weight": 3,
+      "text": "Can people withdraw consent as easily as they gave it?",
+      "help": "The ease of withdrawing must be comparable to the ease of giving consent.",
+      "sources": [
+        {
+          "instrument": "act",
+          "ref": "s. 6(4)"
+        },
+        {
+          "instrument": "rules",
+          "ref": "r. 3(c)(i)"
+        }
+      ],
+      "needsLegalReview": true,
+      "task": {
+        "title": "Add an easy way to withdraw consent",
+        "description": "Put withdrawal where consent was given, with a comparable number of steps.",
+        "priority": "high"
+      }
+    },
+    {
+      "id": "consent-cease",
+      "topic": "consent",
+      "type": "maturity",
+      "weight": 3,
+      "text": "After a withdrawal, do you and your processors stop processing that person's data within a reasonable time?",
+      "help": "Processing may continue only where the Act, the rules or another law requires or authorises it.",
+      "sources": [
+        {
+          "instrument": "act",
+          "ref": "s. 6(6)"
+        }
+      ],
+      "needsLegalReview": true,
+      "task": {
+        "title": "Act on consent withdrawals",
+        "description": "Make withdrawals reach every system and processor that uses the data.",
+        "priority": "high"
+      }
+    },
+    {
+      "id": "consent-proof",
+      "topic": "consent",
+      "type": "maturity",
+      "weight": 3,
+      "text": "Can you prove, for each person, that the notice was given and consent was obtained?",
+      "help": "In a proceeding, the burden of proving notice and consent is on the Data Fiduciary.",
+      "sources": [
+        {
+          "instrument": "act",
+          "ref": "s. 6(10)"
+        }
+      ],
+      "needsLegalReview": true,
+      "task": {
+        "title": "Keep consent records",
+        "description": "Record who consented, to what, when, and which version of the notice they saw.",
+        "priority": "high"
+      }
+    },
+    {
+      "id": "consent-contact",
+      "topic": "consent",
+      "type": "maturity",
+      "weight": 1,
+      "text": "Do your consent requests give the contact details of the person who answers questions about rights?",
+      "help": "Use your Data Protection Officer if you have one, otherwise another authorised person.",
+      "sources": [
+        {
+          "instrument": "act",
+          "ref": "s. 6(3)"
+        }
+      ],
+      "needsLegalReview": true,
+      "task": {
+        "title": "Add contact details to consent requests",
+        "description": "Show the contact details of the person authorised to respond to rights requests.",
+        "priority": "low"
+      }
+    },
+    {
+      "id": "retention-erase",
+      "topic": "retention",
+      "type": "maturity",
+      "weight": 3,
+      "text": "Do you erase personal data when consent is withdrawn or its purpose is no longer served, unless a law requires you to keep it?",
+      "help": "Whichever happens earlier triggers erasure. Retention required by law is the exception.",
+      "sources": [
+        {
+          "instrument": "act",
+          "ref": "s. 8(7)(a)"
+        }
+      ],
+      "needsLegalReview": true,
+      "task": {
+        "title": "Set retention and erasure rules",
+        "description": "Define how long each kind of data is kept and erase it when the trigger occurs.",
+        "priority": "high"
+      }
+    },
+    {
+      "id": "retention-processors",
+      "topic": "retention",
+      "type": "maturity",
+      "weight": 2,
+      "text": "Do you make your processors erase that data too?",
+      "help": "Choose Not applicable if no other company processes data for you.",
+      "sources": [
+        {
+          "instrument": "act",
+          "ref": "s. 8(7)(b)"
+        }
+      ],
+      "needsLegalReview": true,
+      "task": {
+        "title": "Extend erasure to processors",
+        "description": "Ask each processor to erase data and keep a note of their confirmation.",
+        "priority": "medium"
+      },
+      "allowNotApplicable": true
+    },
+    {
+      "id": "retention-logs",
+      "topic": "retention",
+      "type": "maturity",
+      "weight": 2,
+      "text": "Do you keep personal data, traffic data and processing logs for at least one year from the date of processing?",
+      "help": "This minimum is for the purposes in the Seventh Schedule. Erase afterwards unless a law requires longer. Ask your lawyer how this fits with erasure requests.",
+      "sources": [
+        {
+          "instrument": "rules",
+          "ref": "r. 8(3)"
+        }
+      ],
+      "needsLegalReview": true,
+      "task": {
+        "title": "Set a one-year minimum for processing logs",
+        "description": "Configure retention of personal data, traffic data and logs for at least one year, then erasure.",
+        "priority": "medium"
+      }
+    },
+    {
+      "id": "retention-large",
+      "topic": "retention",
+      "type": "scope",
+      "weight": 0,
+      "text": "Are you an e-commerce or social media business with at least 2 crore registered users in India, or an online gaming intermediary with at least 50 lakh?",
+      "help": "Extra erasure periods apply to these classes.",
+      "sources": [
+        {
+          "instrument": "rules",
+          "ref": "r. 8(1)"
+        },
+        {
+          "instrument": "rules",
+          "ref": "Third Schedule"
+        }
+      ],
+      "needsLegalReview": true
+    },
+    {
+      "id": "retention-large-erasure",
+      "topic": "retention",
+      "type": "maturity",
+      "weight": 3,
+      "text": "Do you erase inactive users' data after three years, and warn them at least 48 hours before?",
+      "help": "The Third Schedule lists the exceptions, such as access to the user account.",
+      "sources": [
+        {
+          "instrument": "rules",
+          "ref": "r. 8(1)"
+        },
+        {
+          "instrument": "rules",
+          "ref": "r. 8(2)"
+        },
+        {
+          "instrument": "rules",
+          "ref": "Third Schedule"
+        }
+      ],
+      "needsLegalReview": true,
+      "task": {
+        "title": "Automate the three-year erasure",
+        "description": "Track inactivity, warn users 48 hours ahead and erase, keeping the listed exceptions.",
+        "priority": "high"
+      },
+      "showIf": "retention-large"
+    },
+    {
+      "id": "security-protect",
+      "topic": "security",
+      "type": "maturity",
+      "weight": 3,
+      "text": "Is personal data protected with measures such as encryption, masking or tokens?",
+      "help": "These are the examples of data security measures in the rules.",
+      "sources": [
+        {
+          "instrument": "rules",
+          "ref": "r. 6(1)(a)"
+        },
+        {
+          "instrument": "act",
+          "ref": "s. 8(5)"
+        }
+      ],
+      "needsLegalReview": true,
+      "task": {
+        "title": "Protect stored and transmitted personal data",
+        "description": "Apply encryption, masking or tokenisation to personal data.",
+        "priority": "high"
+      }
+    },
+    {
+      "id": "security-access",
+      "topic": "security",
+      "type": "maturity",
+      "weight": 3,
+      "text": "Do you control who can access the systems that hold personal data?",
+      "help": "This covers your own systems and those of your processors.",
+      "sources": [
+        {
+          "instrument": "rules",
+          "ref": "r. 6(1)(b)"
+        }
+      ],
+      "needsLegalReview": true,
+      "task": {
+        "title": "Restrict access to systems",
+        "description": "Give access by role, require strong sign-in and remove access when people leave.",
+        "priority": "high"
+      }
+    },
+    {
+      "id": "security-logs",
+      "topic": "security",
+      "type": "maturity",
+      "weight": 2,
+      "text": "Do you log, monitor and review access to personal data so that unauthorised access is detected?",
+      "help": "Logs should support investigation and fixing the cause.",
+      "sources": [
+        {
+          "instrument": "rules",
+          "ref": "r. 6(1)(c)"
+        }
+      ],
+      "needsLegalReview": true,
+      "task": {
+        "title": "Log and review access to personal data",
+        "description": "Turn on access logs, alert on unusual access and review them on a schedule.",
+        "priority": "medium"
+      }
+    },
+    {
+      "id": "security-backups",
+      "topic": "security",
+      "type": "maturity",
+      "weight": 2,
+      "text": "Could you keep processing if data were destroyed or became unavailable, for example by restoring backups?",
+      "help": "Test that a restore works.",
+      "sources": [
+        {
+          "instrument": "rules",
+          "ref": "r. 6(1)(d)"
+        }
+      ],
+      "needsLegalReview": true,
+      "task": {
+        "title": "Set up and test backups",
+        "description": "Schedule backups and test restoring them.",
+        "priority": "medium"
+      }
+    },
+    {
+      "id": "security-logyear",
+      "topic": "security",
+      "type": "maturity",
+      "weight": 2,
+      "text": "Do you keep security logs and the related personal data for one year, unless another law requires otherwise?",
+      "help": "They are needed to detect, investigate and fix unauthorised access.",
+      "sources": [
+        {
+          "instrument": "rules",
+          "ref": "r. 6(1)(e)"
+        }
+      ],
+      "needsLegalReview": true,
+      "task": {
+        "title": "Keep security logs for one year",
+        "description": "Set log retention to at least one year.",
+        "priority": "medium"
+      }
+    },
+    {
+      "id": "security-organisational",
+      "topic": "security",
+      "type": "maturity",
+      "weight": 2,
+      "text": "Do you have policies, owners and training that make sure the safeguards are followed?",
+      "help": "The rules require technical and organisational measures.",
+      "sources": [
+        {
+          "instrument": "rules",
+          "ref": "r. 6(1)(g)"
+        },
+        {
+          "instrument": "act",
+          "ref": "s. 8(4)"
+        }
+      ],
+      "needsLegalReview": true,
+      "task": {
+        "title": "Write security responsibilities down",
+        "description": "Name owners, write a short security policy and train the team.",
+        "priority": "medium"
+      }
+    },
+    {
+      "id": "breach-plan",
+      "topic": "breach",
+      "type": "maturity",
+      "weight": 3,
+      "text": "Do you have a written process for recognising and handling a personal data breach?",
+      "help": "A breach includes unauthorised processing and accidental disclosure or loss of access.",
+      "sources": [
+        {
+          "instrument": "act",
+          "ref": "s. 8(6)"
+        },
+        {
+          "instrument": "rules",
+          "ref": "r. 7"
+        }
+      ],
+      "needsLegalReview": true,
+      "task": {
+        "title": "Write a breach response plan",
+        "description": "Define who decides, who writes the intimations and how incidents are recorded.",
+        "priority": "high"
+      }
+    },
+    {
+      "id": "breach-principals",
+      "topic": "breach",
+      "type": "maturity",
+      "weight": 3,
+      "text": "Could you tell each affected person, without delay, what happened, the likely consequences, what you are doing, what they can do and whom to contact?",
+      "help": "Use their user account or a mode of communication they registered with you.",
+      "sources": [
+        {
+          "instrument": "rules",
+          "ref": "r. 7(1)"
+        }
+      ],
+      "needsLegalReview": true,
+      "task": {
+        "title": "Prepare a breach message for affected people",
+        "description": "Draft a template covering the five items and check you can reach every user.",
+        "priority": "high"
+      }
+    },
+    {
+      "id": "breach-board",
+      "topic": "breach",
+      "type": "maturity",
+      "weight": 3,
+      "text": "Could you inform the Data Protection Board without delay, and send detailed information within 72 hours of becoming aware?",
+      "help": "The Board may allow longer if you ask in writing.",
+      "sources": [
+        {
+          "instrument": "rules",
+          "ref": "r. 7(2)"
+        }
+      ],
+      "needsLegalReview": true,
+      "task": {
+        "title": "Prepare the Board intimation",
+        "description": "Draft the initial and 72-hour reports and name who sends them.",
+        "priority": "high"
+      }
+    },
+    {
+      "id": "rights-publish",
+      "topic": "rights",
+      "type": "maturity",
+      "weight": 2,
+      "text": "Does your website or app prominently explain how to make a rights request and which identifier you need?",
+      "help": "An identifier can be a username, email address, mobile number or customer ID.",
+      "sources": [
+        {
+          "instrument": "rules",
+          "ref": "r. 14(1)"
+        }
+      ],
+      "needsLegalReview": true,
+      "task": {
+        "title": "Publish how to make rights requests",
+        "description": "Add a clear page describing the request method and identifiers needed.",
+        "priority": "medium"
+      }
+    },
+    {
+      "id": "rights-access",
+      "topic": "rights",
+      "type": "maturity",
+      "weight": 3,
+      "text": "Can you give someone a summary of their personal data, what you do with it and who you have shared it with?",
+      "help": "This includes the identities of other fiduciaries and processors the data was shared with.",
+      "sources": [
+        {
+          "instrument": "act",
+          "ref": "s. 11(1)"
+        }
+      ],
+      "needsLegalReview": true,
+      "task": {
+        "title": "Prepare to answer access requests",
+        "description": "Make it possible to pull one person's data and the list of recipients.",
+        "priority": "high"
+      }
+    },
+    {
+      "id": "rights-correct",
+      "topic": "rights",
+      "type": "maturity",
+      "weight": 3,
+      "text": "Can you correct, complete, update and erase someone's personal data on request?",
+      "help": "Erasure may be refused only where retention is necessary for the purpose or required by law.",
+      "sources": [
+        {
+          "instrument": "act",
+          "ref": "s. 12"
+        }
+      ],
+      "needsLegalReview": true,
+      "task": {
+        "title": "Build correction and erasure",
+        "description": "Define how each system corrects and erases one person's data.",
+        "priority": "high"
+      }
+    },
+    {
+      "id": "rights-nominate",
+      "topic": "rights",
+      "type": "maturity",
+      "weight": 1,
+      "text": "Can people nominate someone to exercise their rights if they die or become incapacitated?",
+      "help": "Provide the means and say what details you need.",
+      "sources": [
+        {
+          "instrument": "act",
+          "ref": "s. 14(1)"
+        },
+        {
+          "instrument": "rules",
+          "ref": "r. 14(4)"
+        }
+      ],
+      "needsLegalReview": true,
+      "task": {
+        "title": "Add nomination",
+        "description": "Let users record a nominee and describe how the nominee makes requests.",
+        "priority": "low"
+      }
+    },
+    {
+      "id": "children-scope",
+      "topic": "children",
+      "type": "scope",
+      "weight": 0,
+      "text": "Do you process personal data of anyone under 18, or of a person with a disability who has a lawful guardian?",
+      "help": "Consider whether children could sign up even if you do not target them.",
+      "sources": [
+        {
+          "instrument": "act",
+          "ref": "s. 2(f)"
+        },
+        {
+          "instrument": "act",
+          "ref": "s. 9(1)"
+        }
+      ],
+      "needsLegalReview": true
+    },
+    {
+      "id": "children-consent",
+      "topic": "children",
+      "type": "maturity",
+      "weight": 3,
+      "text": "Do you obtain verifiable consent from a parent or lawful guardian before processing their data?",
+      "help": "Some classes of organisation and purposes are exempt under rule 12 and the Fourth Schedule.",
+      "sources": [
+        {
+          "instrument": "act",
+          "ref": "s. 9(1)"
+        },
+        {
+          "instrument": "rules",
+          "ref": "r. 10"
+        },
+        {
+          "instrument": "rules",
+          "ref": "r. 11"
+        }
+      ],
+      "needsLegalReview": true,
+      "task": {
+        "title": "Add verifiable parental consent",
+        "description": "Check age, then verify the parent or guardian before processing.",
+        "priority": "high"
+      },
+      "showIf": "children-scope",
+      "allowNotApplicable": true
+    },
+    {
+      "id": "children-tracking",
+      "topic": "children",
+      "type": "maturity",
+      "weight": 3,
+      "text": "Have you stopped tracking, behavioural monitoring and targeted advertising directed at children?",
+      "help": "Choose Not applicable only if an exemption in the Fourth Schedule covers you.",
+      "sources": [
+        {
+          "instrument": "act",
+          "ref": "s. 9(3)"
+        },
+        {
+          "instrument": "rules",
+          "ref": "r. 12"
+        }
+      ],
+      "needsLegalReview": true,
+      "task": {
+        "title": "Turn off tracking and targeted ads for children",
+        "description": "Disable analytics profiling and ad targeting for under-18 users.",
+        "priority": "high"
+      },
+      "showIf": "children-scope",
+      "allowNotApplicable": true
+    },
+    {
+      "id": "children-harm",
+      "topic": "children",
+      "type": "maturity",
+      "weight": 3,
+      "text": "Have you checked that your processing is not likely to harm a child's well-being?",
+      "help": "Such processing is not allowed.",
+      "sources": [
+        {
+          "instrument": "act",
+          "ref": "s. 9(2)"
+        }
+      ],
+      "needsLegalReview": true,
+      "task": {
+        "title": "Assess effects on children",
+        "description": "Review features that use children's data and remove harmful ones.",
+        "priority": "high"
+      },
+      "showIf": "children-scope"
+    },
+    {
+      "id": "vendors-scope",
+      "topic": "vendors",
+      "type": "scope",
+      "weight": 0,
+      "text": "Do other companies process personal data for you?",
+      "help": "Hosting, email, analytics, payroll and support tools usually count.",
+      "sources": [
+        {
+          "instrument": "act",
+          "ref": "s. 2(k)"
+        }
+      ],
+      "needsLegalReview": true
+    },
+    {
+      "id": "vendors-contract",
+      "topic": "vendors",
+      "type": "maturity",
+      "weight": 3,
+      "text": "Is every processor engaged under a valid contract?",
+      "help": "A processor may be engaged for offering goods or services only under a valid contract.",
+      "sources": [
+        {
+          "instrument": "act",
+          "ref": "s. 8(2)"
+        }
+      ],
+      "needsLegalReview": true,
+      "task": {
+        "title": "Put processor contracts in place",
+        "description": "List processors and sign or accept a data processing agreement with each.",
+        "priority": "high"
+      },
+      "showIf": "vendors-scope"
+    },
+    {
+      "id": "vendors-security",
+      "topic": "vendors",
+      "type": "maturity",
+      "weight": 3,
+      "text": "Do those contracts require reasonable security safeguards?",
+      "help": "The contract needs an appropriate security provision.",
+      "sources": [
+        {
+          "instrument": "rules",
+          "ref": "r. 6(1)(f)"
+        }
+      ],
+      "needsLegalReview": true,
+      "task": {
+        "title": "Add security clauses to processor contracts",
+        "description": "Check each agreement for a security safeguards provision.",
+        "priority": "high"
+      },
+      "showIf": "vendors-scope"
+    },
+    {
+      "id": "vendors-transfer",
+      "topic": "vendors",
+      "type": "maturity",
+      "weight": 1,
+      "text": "Do you know which countries your processors keep personal data in, and check government restrictions on transfers?",
+      "help": "Transfers are allowed subject to restrictions the Central Government may specify. Stricter sector laws still apply.",
+      "sources": [
+        {
+          "instrument": "act",
+          "ref": "s. 16"
+        },
+        {
+          "instrument": "rules",
+          "ref": "r. 15"
+        }
+      ],
+      "needsLegalReview": true,
+      "task": {
+        "title": "Map where processors keep data",
+        "description": "Record the storage country of each processor and review restrictions.",
+        "priority": "low"
+      },
+      "showIf": "vendors-scope"
+    },
+    {
+      "id": "grievance-contact",
+      "topic": "grievance",
+      "type": "maturity",
+      "weight": 2,
+      "text": "Do you prominently publish a business contact for questions about personal data, and include it in replies to rights requests?",
+      "help": "This is your Data Protection Officer, if applicable, or another person who can answer.",
+      "sources": [
+        {
+          "instrument": "act",
+          "ref": "s. 8(9)"
+        },
+        {
+          "instrument": "rules",
+          "ref": "r. 9"
+        }
+      ],
+      "needsLegalReview": true,
+      "task": {
+        "title": "Publish a data protection contact",
+        "description": "Add the contact to your website or app and to reply templates.",
+        "priority": "medium"
+      }
+    },
+    {
+      "id": "grievance-mechanism",
+      "topic": "grievance",
+      "type": "maturity",
+      "weight": 3,
+      "text": "Is there an effective, readily available way to raise a grievance?",
+      "help": "People must use it before they can approach the Board.",
+      "sources": [
+        {
+          "instrument": "act",
+          "ref": "s. 8(10)"
+        },
+        {
+          "instrument": "act",
+          "ref": "s. 13(1)"
+        }
+      ],
+      "needsLegalReview": true,
+      "task": {
+        "title": "Set up a grievance process",
+        "description": "Provide a channel, assign an owner and record each grievance.",
+        "priority": "high"
+      }
+    },
+    {
+      "id": "grievance-period",
+      "topic": "grievance",
+      "type": "maturity",
+      "weight": 2,
+      "text": "Have you published a grievance response period of no more than 90 days, with measures to meet it?",
+      "help": "The period must be reasonable and not exceed ninety days.",
+      "sources": [
+        {
+          "instrument": "rules",
+          "ref": "r. 14(3)"
+        },
+        {
+          "instrument": "act",
+          "ref": "s. 13(2)"
+        }
+      ],
+      "needsLegalReview": true,
+      "task": {
+        "title": "Publish your response period",
+        "description": "State the period on your website or app and track deadlines against it.",
+        "priority": "medium"
+      }
+    }
+  ]
+}

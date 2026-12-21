@@ -1,7 +1,9 @@
 import { sql } from "drizzle-orm";
 import {
   boolean,
+  date,
   index,
+  integer,
   jsonb,
   pgEnum,
   pgTable,
@@ -118,6 +120,7 @@ export const memberships = pgTable(
       .notNull()
       .references(() => organizations.id, { onDelete: "cascade" }),
     role: roleEnum("role").notNull(),
+    emailReminders: boolean("email_reminders").notNull().default(true),
     createdAt: createdAt(),
   },
   (t) => [
@@ -168,3 +171,111 @@ export const auditLogs = pgTable(
   },
   (t) => [index("audit_logs_org_time_idx").on(t.organizationId, t.createdAt)],
 );
+
+/* Readiness assessment */
+
+export const assessmentStatusEnum = pgEnum("assessment_status", ["in_progress", "completed"]);
+
+const orgId = () =>
+  uuid("organization_id")
+    .notNull()
+    .references(() => organizations.id, { onDelete: "cascade" });
+
+export const assessments = pgTable(
+  "assessments",
+  {
+    id: id(),
+    organizationId: orgId(),
+    contentVersion: text("content_version").notNull(),
+    status: assessmentStatusEnum("status").notNull().default("in_progress"),
+    score: integer("score"),
+    topicScores: jsonb("topic_scores").$type<Record<string, number>>(),
+    startedBy: uuid("started_by").references(() => users.id, { onDelete: "set null" }),
+    completedAt: at("completed_at"),
+    createdAt: createdAt(),
+  },
+  (t) => [
+    index("assessments_org_idx").on(t.organizationId, t.createdAt),
+    uniqueIndex("assessments_one_open_idx")
+      .on(t.organizationId)
+      .where(sql`${t.status} = 'in_progress'`),
+  ],
+);
+
+export const assessmentAnswers = pgTable(
+  "assessment_answers",
+  {
+    id: id(),
+    organizationId: orgId(),
+    assessmentId: uuid("assessment_id")
+      .notNull()
+      .references(() => assessments.id, { onDelete: "cascade" }),
+    questionId: text("question_id").notNull(),
+    answer: jsonb("answer").$type<string>().notNull(),
+    updatedAt: updatedAt(),
+  },
+  (t) => [uniqueIndex("assessment_answers_question_idx").on(t.assessmentId, t.questionId)],
+);
+
+/* Tasks */
+
+export const taskStatusEnum = pgEnum("task_status", ["todo", "in_progress", "done"]);
+export const taskPriorityEnum = pgEnum("task_priority", ["low", "medium", "high"]);
+
+export const tasks = pgTable(
+  "tasks",
+  {
+    id: id(),
+    organizationId: orgId(),
+    title: text("title").notNull(),
+    description: text("description").notNull().default(""),
+    sourceRef: text("source_ref"),
+    priority: taskPriorityEnum("priority").notNull().default("medium"),
+    status: taskStatusEnum("status").notNull().default("todo"),
+    assigneeId: uuid("assignee_id").references(() => users.id, { onDelete: "set null" }),
+    dueDate: date("due_date"),
+    /** Id of the assessment question that created this task, if any. */
+    questionId: text("question_id"),
+    createdBy: uuid("created_by").references(() => users.id, { onDelete: "set null" }),
+    lastRemindedOn: date("last_reminded_on"),
+    completedAt: at("completed_at"),
+    createdAt: createdAt(),
+    updatedAt: updatedAt(),
+  },
+  (t) => [
+    index("tasks_org_idx").on(t.organizationId, t.status),
+    index("tasks_due_idx")
+      .on(t.dueDate)
+      .where(sql`${t.status} <> 'done'`),
+    uniqueIndex("tasks_open_question_idx")
+      .on(t.organizationId, t.questionId)
+      .where(sql`${t.status} <> 'done'`),
+  ],
+);
+
+export const taskComments = pgTable(
+  "task_comments",
+  {
+    id: id(),
+    organizationId: orgId(),
+    taskId: uuid("task_id")
+      .notNull()
+      .references(() => tasks.id, { onDelete: "cascade" }),
+    authorId: uuid("author_id").references(() => users.id, { onDelete: "set null" }),
+    body: text("body").notNull(),
+    createdAt: createdAt(),
+  },
+  (t) => [index("task_comments_task_idx").on(t.taskId, t.createdAt)],
+);
+
+/* Pricing shown on the website and, from Phase 3, enforced. */
+
+export const plans = pgTable("plans", {
+  id: planEnum("id").primaryKey(),
+  name: text("name").notNull(),
+  priceMonthlyInr: integer("price_monthly_inr").notNull(),
+  userLimit: integer("user_limit").notNull(),
+  features: jsonb("features").$type<string[]>().notNull(),
+  available: boolean("available").notNull().default(false),
+  sortOrder: integer("sort_order").notNull(),
+});

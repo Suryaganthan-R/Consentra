@@ -4,6 +4,8 @@ import { Command } from "cmdk";
 import {
   Bell,
   Building2,
+  ClipboardCheck,
+  ListTodo,
   ChevronsUpDown,
   LayoutDashboard,
   LogOut,
@@ -29,6 +31,8 @@ type Org = { name: string; slug: string };
 
 const NAV = [
   { key: "d", label: "Dashboard", path: "", icon: LayoutDashboard },
+  { key: "a", label: "Assessment", path: "/assessment", icon: ClipboardCheck },
+  { key: "k", label: "Tasks", path: "/tasks", icon: ListTodo },
   { key: "s", label: "Organization", path: "/settings", icon: Building2 },
   { key: "t", label: "Team", path: "/settings/team", icon: Users },
 ];
@@ -76,7 +80,10 @@ function NavLinks(props: { base: string; layoutId: string; onNavigate?: () => vo
   return (
     <ul className="flex flex-col gap-1">
       {NAV.map(({ key, label, path, icon: Icon }) => {
-        const active = pathname === props.base + path;
+        const href = props.base + path;
+        // Detail pages keep their section highlighted.
+        const nested = path === "/tasks" || path === "/assessment";
+        const active = pathname === href || (nested && pathname.startsWith(`${href}/`));
         return (
           <li key={key}>
             <Hint label={label} shortcut={`G ${key.toUpperCase()}`}>
